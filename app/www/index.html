@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5f99">
+<title>Raccolta rifiuti</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🗑️ Raccolta rifiuti</h1>
+  <button id="btn-impostazioni" aria-label="Impostazioni">⚙️</button>
+</header>
+
+<main>
+  <section id="stasera" class="card"></section>
+
+  <section class="card">
+    <div class="mese-nav">
+      <button id="mese-prec" aria-label="Mese precedente">‹</button>
+      <h2 id="mese-titolo"></h2>
+      <button id="mese-succ" aria-label="Mese successivo">›</button>
+    </div>
+    <div id="griglia" class="griglia"></div>
+    <div id="legenda" class="legenda"></div>
+  </section>
+
+  <section id="dettaglio" class="card nascosto"></section>
+</main>
+
+<dialog id="impostazioni">
+  <form method="dialog">
+    <h2>Impostazioni</h2>
+    <label>Comune
+      <select id="sel-comune"></select>
+    </label>
+    <label>Ora del promemoria (la sera prima)
+      <input type="time" id="sel-ora" value="20:00">
+    </label>
+    <label class="riga"><input type="checkbox" id="sel-attivo" checked> Notifiche attive</label>
+    <p id="stato-notifiche" class="piccolo"></p>
+    <menu>
+      <button value="annulla" type="submit" class="secondario">Annulla</button>
+      <button value="salva" type="submit" id="btn-salva">Salva</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="comuni.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
